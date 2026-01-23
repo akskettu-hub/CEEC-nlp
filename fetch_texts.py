@@ -11,7 +11,7 @@ def fetch_ceec_text(
 
     tei_text_d = parse_tei_collection(
         tei_collection_path,
-        print_letter_text=True,
+        print_letter_text=False,
         letters_to_print=lettersd,
     )
 
@@ -36,9 +36,6 @@ def handle_multi_request(requests: dict):
 
 
 if __name__ == "__main__":
-    # a = fetch_ceec_text("BENTHAJ", [56])
-    # print(a)
-
     get_these = {
         "FBENTHAJ": [56],
         "FBURNEY": [39],
@@ -61,7 +58,6 @@ if __name__ == "__main__":
 
     print(len(b))
     print(json.dumps(b, indent=4))
-    # print(b)
 
     """
     letters_to_print = [56]
