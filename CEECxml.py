@@ -85,17 +85,17 @@ def paragraph_to_text(p_el):
     return "".join(parts)
 
 
-def get_tei_text(tei):
+def get_tei_text(tei) -> list[str]:
     textElement = tei.find("text")
 
-    tei_text = ""
+    tei_texts_list = []
 
     if textElement is not None:
         for paragraph in textElement.findall("p"):
             p_text = paragraph_to_text(paragraph)
-            tei_text += p_text + "\n"
+            tei_texts_list.append(p_text)
 
-    return tei_text
+    return tei_texts_list
 
 
 def print_paragraph(p: str):
